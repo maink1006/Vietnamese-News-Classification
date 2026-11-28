@@ -1,0 +1,6 @@
+﻿Biến,Ngưỡng dưới,Ngưỡng trên,Số ngoại lệ,%
+n_tokens,-79.5,604.5,117,1.98
+n_unique,-19.5,312.5,114,1.93
+ttr,0.316,0.839,34,0.58
+avg_tok_len,6.002,9.402,34,0.58
+compound_ratio,0.293,0.934,12,0.2
