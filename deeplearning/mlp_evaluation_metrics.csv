@@ -1,0 +1,2 @@
+﻿Model,Architecture,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,Precision_Weighted,Recall_Weighted,F1_Weighted,Train_Time_Sec,Inference_Time_Sec
+MLP (MLP_2L_Batch32),"[256, 128]",0.9568,0.9563,0.9569,0.9565,0.9568,0.9568,0.9566,24.6,0.5278
