@@ -97,7 +97,32 @@ for cfg in configs:
         "F1_Weighted": round(float(f1_score(y_val, y_val_pred, average="weighted", zero_division=0)), 4),
     })
 
-results_df = pd.DataFrame(results).sort_values(by="F1_Macro", ascending=False).reset_index(drop=True)
+raw_df = pd.DataFrame(results)
+
+# 1. Tìm mức Accuracy và F1_Macro cao nhất trên tập Validation
+max_acc = raw_df["Accuracy"].max()
+max_f1 = raw_df["F1_Macro"].max()
+
+# 2. Lọc các cấu hình đạt hiệu năng cao nhất hoặc xấp xỉ nhau (sai số <= 0.001 ~ 0.1%)
+TIE_TOLERANCE = 0.001
+top_candidates = raw_df[
+    (raw_df["Accuracy"] >= max_acc - TIE_TOLERANCE) &
+    (raw_df["F1_Macro"] >= max_f1 - TIE_TOLERANCE)
+].copy()
+
+# 3. Xử lý hòa điểm / xấp xỉ: ưu tiên Val_Loss thấp nhất, sau đó tới Accuracy và F1_Macro cao nhất
+top_candidates = top_candidates.sort_values(
+    by=["Val_Loss", "Accuracy", "F1_Macro"],
+    ascending=[True, False, False]
+)
+best_row = top_candidates.iloc[0]
+
+# Đưa mô hình tối ưu lên hàng đầu, các mô hình còn lại sắp xếp theo Accuracy, F1_Macro giảm dần và Val_Loss tăng dần
+remaining_df = raw_df[raw_df["Model"] != best_row["Model"]].sort_values(
+    by=["Accuracy", "F1_Macro", "Val_Loss"],
+    ascending=[False, False, True]
+)
+results_df = pd.concat([top_candidates.iloc[[0]], remaining_df], ignore_index=True)
 
 print("\n=== BẢNG SO SÁNH CÁC CẤU HÌNH THAM SỐ MLP (VALIDATION SET) ===")
 print(results_df.to_string(index=False))
@@ -105,14 +130,19 @@ print(results_df.to_string(index=False))
 csv_path = os.path.join(MLP_DIR, "tuning_comparison.csv")
 results_df.to_csv(csv_path, index=False, encoding="utf-8-sig")
 
-best_row = results_df.iloc[0]
-best_cfg = next(c for c in configs if c["name"] == best_row["Model"])
+best_cfg = next(c for c in configs if c["name"] == best_row["Model"]).copy()
 best_cfg["best_epoch"] = int(best_row["Best_Epoch"])
+best_cfg["val_loss"] = float(best_row["Val_Loss"])
+best_cfg["val_accuracy"] = float(best_row["Accuracy"])
+best_cfg["val_f1_macro"] = float(best_row["F1_Macro"])
 
 json_path = os.path.join(MLP_DIR, "best_params.json")
 with open(json_path, "w", encoding="utf-8") as f:
     json.dump(best_cfg, f, indent=4, ensure_ascii=False)
 
-print(f"\nBộ tham số tối ưu nhất: {best_cfg['name']} (F1_Macro = {best_row['F1_Macro']})")
+print(
+    f"\nBộ tham số tối ưu nhất: {best_cfg['name']} "
+    f"(Accuracy = {best_row['Accuracy']}, F1_Macro = {best_row['F1_Macro']}, Val_Loss = {best_row['Val_Loss']})"
+)
 print(f"Đã lưu bảng so sánh tại: {csv_path}")
 print(f"Đã lưu cấu hình tốt nhất tại: {json_path}")
