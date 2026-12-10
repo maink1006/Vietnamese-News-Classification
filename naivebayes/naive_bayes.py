@@ -17,11 +17,7 @@ from sklearn.metrics import (
  confusion_matrix,
  log_loss
 )
-from sklearn.model_selection import train_test_split
-
-# =====================================================
 # 1. XÁC ĐỊNH ĐƯỜNG DẪN
-# =====================================================
 
 DL_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(DL_DIR)
@@ -34,29 +30,32 @@ RESULT_DIR = os.path.join(ROOT_DIR, "naivebayes")
 os.makedirs(MODEL_DIR, exist_ok=True)
 os.makedirs(RESULT_DIR, exist_ok=True)
 
-# =====================================================
 # 2. ĐỌC DỮ LIỆU
-# =====================================================
+
 
 test_df = pd.read_csv(os.path.join(SPLIT_DIR, "test.csv"))
+val_df = pd.read_csv(os.path.join(SPLIT_DIR, "val.csv"))
 train_df = pd.read_csv(os.path.join(SPLIT_DIR, "train.csv"))
 
 y_train = train_df["Label"]
 y_test = test_df["Label"]
+y_val = val_df["Label"]
 
 X_train = load_npz(os.path.join(VEC_DIR, "X_train_tfidf.npz")).astype(np.float32)
-
-
 X_test = load_npz(os.path.join(VEC_DIR, "X_test_tfidf.npz")).astype(np.float32)
-
+X_val = load_npz(os.path.join(VEC_DIR, "X_val_tfidf.npz")).astype(np.float32)
 print("X_train:", X_train.shape)
 print("X_test:", X_test.shape)
+print("X_val:", X_val.shape)
 print("y_train:", y_train.shape)
 print("y_test:", y_test.shape)
+print("y_val:", y_val.shape)
 
 assert X_train.shape[0] == len(y_train)
 assert X_test.shape[0] == len(y_test)
+assert X_val.shape[0] == len(y_val)
 assert X_train.shape[1] == X_test.shape[1]
+assert X_train.shape[1] == X_val.shape[1]
 
 # 3. KHỞI TẠO VÀ HUẤN LUYỆN NAIVE BAYES
 
