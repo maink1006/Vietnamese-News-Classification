@@ -1,0 +1,4 @@
+﻿Model,Train_Size,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,Precision_Weighted,Recall_Weighted,F1_Weighted,Train_Time_Sec,Inference_Time_Sec,Notes
+MLP (MLP_2L_Batch32),4010,0.9568,0.9563,0.9569,0.9565,0.9568,0.9568,0.9566,24.6,0.5278,MLP final; 4.010 train rows do validation_split=0.15
+"LinearSVC (train=4,010)",4010,0.9508,0.9504,0.9508,0.9504,0.9508,0.9508,0.9506,0.066,0.0032,LinearSVC công bằng: cùng 4.010 bài với MLP final
+"LinearSVC (train=4,718)",4718,0.9517,0.9515,0.9516,0.9514,0.9516,0.9517,0.9515,0.0736,0.0007,LinearSVC full: dùng thêm 708 bài validation cũ để train
