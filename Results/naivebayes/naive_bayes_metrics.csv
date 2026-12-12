@@ -1,0 +1,2 @@
+Model,Architecture,Best_Alpha,Val_Accuracy,Val_Precision_Macro,Val_Recall_Macro,Val_F1_Macro,Val_Log_Loss,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,Precision_Weighted,Recall_Weighted,F1_Weighted,Train_Time_Sec,Inference_Time_Sec,Train_Log_Loss,Test_Log_Loss
+Multinomial Naive Bayes,MultinomialNB(alpha=0.01),0.01,0.9086,0.9076,0.9069,0.9068,0.3465,0.9105,0.9123,0.91,0.9096,0.9142,0.9105,0.9108,0.0799,0.0093,0.13,0.3553
