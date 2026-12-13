@@ -1,11 +1,11 @@
 {
-    "name": "LinearSVC_C0.5_squared_hinge_none",
-    "C": 0.5,
-    "loss": "squared_hinge",
+    "name": "LinearSVC_C1.0_hinge_none",
+    "C": 1.0,
+    "loss": "hinge",
     "class_weight": null,
-    "best_f1_macro": 0.9386,
-    "best_accuracy": 0.9407,
-    "train_size": 4010,
-    "val_size": 708,
+    "best_f1_macro": 0.93,
+    "best_accuracy": 0.9312,
+    "train_size": 4129,
+    "val_size": 886,
     "seed": 42
 }

@@ -1,0 +1,2 @@
+﻿Model,C,Class_Weight,Max_Iter,N_Iter,Test_Loss,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,F1_Weighted
+LR_C10_NoWeight,10.0,None,1000,52,0.2169,0.9332,0.9331,0.9333,0.9324,0.9333

@@ -1,10 +1,9 @@
-"""Tune LinearSVC trên đúng ma trận TF-IDF mà MLP đang dùng.
+"""Tune LinearSVC trên split canonical 70/15/15.
 
-- Input : split_data/train.csv + vectorization/X_train_tfidf.npz
-- Không fit lại TF-IDF, không chia lại train/test.
-- Validation: 15% cuối của train.csv, đúng partition
-  `validation_split=0.15` mà train_eval_mlp.py dùng.
-- Chọn cấu hình theo F1-macro trên validation.
+- Train : split_data/train.csv + vectorization/X_train_tfidf.npz (4.129 bài)
+- Val   : split_data/val.csv   + vectorization/X_val_tfidf.npz   (886 bài)
+- Không tự cắt validation từ train nữa.
+- Chọn cấu hình theo F1-macro trên val.
 """
 
 import json
@@ -37,23 +36,22 @@ SPLIT_DIR = os.path.join(ROOT_DIR, "split_data")
 VEC_DIR = os.path.join(ROOT_DIR, "vectorization")
 
 SEED = 42
-VAL_FRACTION = 0.15
 
 train_df = pd.read_csv(os.path.join(SPLIT_DIR, "train.csv"), encoding="utf-8-sig")
+val_df = pd.read_csv(os.path.join(SPLIT_DIR, "val.csv"), encoding="utf-8-sig")
+
 X_train = load_npz(os.path.join(VEC_DIR, "X_train_tfidf.npz"))
+X_val = load_npz(os.path.join(VEC_DIR, "X_val_tfidf.npz"))
 
 le = LabelEncoder()
 y_train = le.fit_transform(train_df["Label"])
+y_val = le.transform(val_df["Label"])
 class_names = list(le.classes_)
 
-split_at = int(X_train.shape[0] * (1 - VAL_FRACTION))
-X_tr, X_val = X_train[:split_at], X_train[split_at:]
-y_tr, y_val = y_train[:split_at], y_train[split_at:]
-
 print("=" * 70)
-print("TUNE LinearSVC")
+print("TUNE LinearSVC — SPLIT CANONICAL 70/15/15")
 print("=" * 70)
-print(f"Train : {X_tr.shape}")
+print(f"Train : {X_train.shape}")
 print(f"Val   : {X_val.shape}")
 print(f"Classes: {class_names}")
 
@@ -83,7 +81,7 @@ for cfg in CONFIGS:
     )
 
     t0 = time.time()
-    model.fit(X_tr, y_tr)
+    model.fit(X_train, y_train)
     train_time = time.time() - t0
 
     t0 = time.time()
@@ -149,7 +147,7 @@ best_params = {
     "class_weight": best_cfg["class_weight"],
     "best_f1_macro": float(best_row["F1_Macro"]),
     "best_accuracy": float(best_row["Accuracy"]),
-    "train_size": int(len(y_tr)),
+    "train_size": int(len(y_train)),
     "val_size": int(len(y_val)),
     "seed": SEED,
 }
