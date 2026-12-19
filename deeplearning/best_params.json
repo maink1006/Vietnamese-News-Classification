@@ -8,7 +8,9 @@
     "lr": 0.0005,
     "batch_size": 32,
     "best_epoch": 4,
-    "val_loss": 0.1995,
-    "val_accuracy": 0.9477,
-    "val_f1_macro": 0.9469
+    "val_loss": 0.2156,
+    "val_accuracy": 0.9334,
+    "val_f1_macro": 0.9317,
+    "test_accuracy": 0.9377,
+    "test_f1_macro": 0.9369
 }
