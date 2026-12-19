@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import load_npz
 from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
@@ -25,19 +24,24 @@ ROOT_DIR = os.path.dirname(MLP_DIR)
 SPLIT_DIR = os.path.join(ROOT_DIR, "split_data")
 VEC_DIR = os.path.join(ROOT_DIR, "vectorization")
 
+# 1. Đọc nhãn từ split_data (train, val, test)
 train_df = pd.read_csv(os.path.join(SPLIT_DIR, "train.csv"))
-X_train_full = load_npz(os.path.join(VEC_DIR, "X_train_tfidf.npz")).astype(np.float32).toarray()
+val_df = pd.read_csv(os.path.join(SPLIT_DIR, "val.csv"))
+test_df = pd.read_csv(os.path.join(SPLIT_DIR, "test.csv"))
 
+# 2. Đọc ma trận TF-IDF đã được cập nhật từ vectorization
+X_tr = load_npz(os.path.join(VEC_DIR, "X_train_tfidf.npz")).astype(np.float32).toarray()
+X_val = load_npz(os.path.join(VEC_DIR, "X_val_tfidf.npz")).astype(np.float32).toarray()
+X_test = load_npz(os.path.join(VEC_DIR, "X_test_tfidf.npz")).astype(np.float32).toarray()
+
+# 3. Mã hóa nhãn đồng nhất theo tập train
 le = LabelEncoder()
-y_train_full = le.fit_transform(train_df["Label"])
+y_tr = le.fit_transform(train_df["Label"])
+y_val = le.transform(val_df["Label"])
+y_test = le.transform(test_df["Label"])
 num_classes = len(le.classes_)
 
-X_tr, X_val, y_tr, y_val = train_test_split(
-    X_train_full, y_train_full,
-    test_size=0.15,
-    random_state=42,
-    stratify=y_train_full
-)
+print(f"Đã tải dữ liệu: Train={X_tr.shape}, Val={X_val.shape}, Test={X_test.shape}, Số lớp={num_classes}\n")
 
 configs = [
     {"name": "MLP_2L_Small",   "layers": [128, 64],       "dropout": 0.3, "lr": 1e-3, "batch_size": 64},
@@ -81,6 +85,7 @@ for cfg in configs:
     )
 
     y_val_pred = np.argmax(model.predict(X_val, verbose=0), axis=1)
+    y_test_pred = np.argmax(model.predict(X_test, verbose=0), axis=1)
 
     results.append({
         "Model": cfg["name"],
@@ -95,6 +100,8 @@ for cfg in configs:
         "Recall_Macro": round(float(recall_score(y_val, y_val_pred, average="macro", zero_division=0)), 4),
         "F1_Macro": round(float(f1_score(y_val, y_val_pred, average="macro", zero_division=0)), 4),
         "F1_Weighted": round(float(f1_score(y_val, y_val_pred, average="weighted", zero_division=0)), 4),
+        "Test_Accuracy": round(float(accuracy_score(y_test, y_test_pred)), 4),
+        "Test_F1_Macro": round(float(f1_score(y_test, y_test_pred, average="macro", zero_division=0)), 4),
     })
 
 raw_df = pd.DataFrame(results)
@@ -124,7 +131,7 @@ remaining_df = raw_df[raw_df["Model"] != best_row["Model"]].sort_values(
 )
 results_df = pd.concat([top_candidates.iloc[[0]], remaining_df], ignore_index=True)
 
-print("\n=== BẢNG SO SÁNH CÁC CẤU HÌNH THAM SỐ MLP (VALIDATION SET) ===")
+print("\n=== BẢNG SO SÁNH CÁC CẤU HÌNH THAM SỐ MLP (VAL & TEST SET) ===")
 print(results_df.to_string(index=False))
 
 csv_path = os.path.join(MLP_DIR, "tuning_comparison.csv")
@@ -135,6 +142,8 @@ best_cfg["best_epoch"] = int(best_row["Best_Epoch"])
 best_cfg["val_loss"] = float(best_row["Val_Loss"])
 best_cfg["val_accuracy"] = float(best_row["Accuracy"])
 best_cfg["val_f1_macro"] = float(best_row["F1_Macro"])
+best_cfg["test_accuracy"] = float(best_row["Test_Accuracy"])
+best_cfg["test_f1_macro"] = float(best_row["Test_F1_Macro"])
 
 json_path = os.path.join(MLP_DIR, "best_params.json")
 with open(json_path, "w", encoding="utf-8") as f:
@@ -142,7 +151,8 @@ with open(json_path, "w", encoding="utf-8") as f:
 
 print(
     f"\nBộ tham số tối ưu nhất: {best_cfg['name']} "
-    f"(Accuracy = {best_row['Accuracy']}, F1_Macro = {best_row['F1_Macro']}, Val_Loss = {best_row['Val_Loss']})"
+    f"(Val_Acc = {best_row['Accuracy']}, Val_F1_Macro = {best_row['F1_Macro']}, Val_Loss = {best_row['Val_Loss']} | "
+    f"Test_Acc = {best_row['Test_Accuracy']}, Test_F1_Macro = {best_row['Test_F1_Macro']})"
 )
 print(f"Đã lưu bảng so sánh tại: {csv_path}")
 print(f"Đã lưu cấu hình tốt nhất tại: {json_path}")

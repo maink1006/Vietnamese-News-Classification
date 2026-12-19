@@ -1,0 +1,23 @@
+Model: MLP_2L_Batch32
+Params: {"name": "MLP_2L_Batch32", "layers": [256, 128], "dropout": 0.5, "lr": 0.0005, "batch_size": 32, "best_epoch": 4, "val_loss": 0.2156, "val_accuracy": 0.9334, "val_f1_macro": 0.9317, "test_accuracy": 0.9377, "test_f1_macro": 0.9369}
+
+Accuracy         : 0.9377
+Precision (Macro): 0.9374
+Recall (Macro)   : 0.9377
+F1-Score (Macro) : 0.9369
+F1-Score (Weight): 0.9378
+
+              precision    recall  f1-score   support
+
+   Công nghệ     0.8396    0.8990    0.8683        99
+     Du lịch     0.9224    0.9554    0.9386       112
+    Giáo dục     0.9519    0.9083    0.9296       109
+     Kinh tế     0.8818    0.8739    0.8778       111
+   Pháp luật     0.9737    0.9911    0.9823       112
+    Sức khỏe     0.9478    0.9732    0.9604       112
+    Thế giới     1.0000    0.9008    0.9478       121
+    Thể thao     0.9817    1.0000    0.9907       107
+
+    accuracy                         0.9377       883
+   macro avg     0.9374    0.9377    0.9369       883
+weighted avg     0.9392    0.9377    0.9378       883
