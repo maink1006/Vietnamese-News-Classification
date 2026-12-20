@@ -28,7 +28,7 @@ ROOT_DIR = os.path.dirname(DL_DIR)
 SPLIT_DIR = os.path.join(ROOT_DIR, "split_data")
 VEC_DIR = os.path.join(ROOT_DIR, "vectorization")
 MODEL_DIR = os.path.join(ROOT_DIR, "naivebayes")
-RESULT_DIR = os.path.join(ROOT_DIR, "Results", "naivebayes")
+RESULT_DIR = os.path.join(ROOT_DIR,  "naivebayes")
 
 os.makedirs(MODEL_DIR, exist_ok=True)
 os.makedirs(RESULT_DIR, exist_ok=True)
@@ -123,7 +123,7 @@ for alpha in alpha_values:
 
 val_results_df = pd.DataFrame(val_results)
 
-print("\n===== VALIDATION RESULTS =====")
+print("\nVALIDATION RESULTS")
 print(val_results_df.to_string(index=False))
 
 # Lưu kết quả lựa chọn alpha
@@ -271,7 +271,7 @@ metrics_result = {
 
 metrics_df = pd.DataFrame([metrics_result])
 
-print("\n===== MODEL EVALUATION =====")
+print("\n MODEL EVALUATION")
 print(metrics_df.T.to_string(header=False))
 
 metrics_df.to_csv(
@@ -434,62 +434,7 @@ for fraction in fractions:
 
     train_losses.append(train_logloss)
     val_losses.append(val_logloss)
-# 11. VẼ BIỂU ĐỒ ACCURACY VÀ LOG LOSS
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
-# Accuracy
-axes[0].plot(
-    train_sizes,
-    train_accuracies,
-    marker="o",
-    label="Train Accuracy"
-)
-
-axes[0].plot(
-    train_sizes,
-    val_accuracies,
-    marker="o",
-    label="Validation Accuracy"
-)
-
-axes[0].set_title("Learning Curve - Accuracy")
-axes[0].set_xlabel("Number of Training Samples")
-axes[0].set_ylabel("Accuracy")
-axes[0].legend()
-axes[0].grid(True, alpha=0.3)
-
-
-# Log Loss
-axes[1].plot(
-    train_sizes,
-    train_losses,
-    marker="o",
-    label="Train Log Loss"
-)
-
-axes[1].plot(
-    train_sizes,
-    val_losses,
-    marker="o",
-    label="Validation Log Loss"
-)
-
-axes[1].set_title("Learning Curve - Log Loss")
-axes[1].set_xlabel("Number of Training Samples")
-axes[1].set_ylabel("Log Loss")
-axes[1].legend()
-axes[1].grid(True, alpha=0.3)
-
-plt.tight_layout()
-
-plt.savefig(
-    os.path.join(
-        RESULT_DIR,
-        "naive_bayes_learning_curve.png"
-    ),
-    dpi=300,
-    bbox_inches="tight"
-)
 
 plt.show()
 
