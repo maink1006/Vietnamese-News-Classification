@@ -18,8 +18,9 @@ from sklearn.metrics import (
 
 import predictor
 
-ROOT = Path(__file__).resolve().parent
-RES = ROOT / "results"
+APP_DIR = Path(__file__).resolve().parent
+ROOT = APP_DIR.parent
+RES = APP_DIR / "results"
 RES.mkdir(exist_ok=True)
 
 MODEL_IDS = predictor.MODEL_IDS

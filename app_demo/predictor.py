@@ -11,9 +11,10 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import issparse
 
-ROOT = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parent
+ROOT = APP_DIR.parent
 VEC_DIR = ROOT / "vectorization"
-RESULTS_DIR = ROOT / "results"
+RESULTS_DIR = APP_DIR / "results"
 
 # Thứ tự nhãn chuẩn (giống LabelEncoder của SVM/MLP — theo bảng chữ cái).
 LABELS = [

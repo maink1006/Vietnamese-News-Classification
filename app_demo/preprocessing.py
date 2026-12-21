@@ -24,7 +24,8 @@ from pathlib import Path
 
 from underthesea import word_tokenize
 
-ROOT_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parent
+ROOT_DIR = APP_DIR.parent
 STOPWORDS_PATH = ROOT_DIR / "vietnamese-stopwords-dash.txt"
 
 # ----------------------------------------------------------------------

@@ -1,7 +1,7 @@
 """News Classifier — Streamlit demo cho đồ án phân loại tin tức tiếng Việt.
 
-Chạy:
-    .venv/bin/streamlit run app.py
+Chạy (từ thư mục app_demo):
+    ../.venv/bin/streamlit run app.py
 
 Toàn bộ số liệu, dự đoán và xác suất là dữ liệu thật của 4 mô hình.
 """
@@ -28,8 +28,9 @@ import predictor
 from predictor import MODEL_IDS, MODEL_INFO, LABELS, class_icon, class_label
 from preprocessing import preprocess_document
 
-ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / "results"
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = APP_DIR.parent
+RESULTS = APP_DIR / "results"
 
 st.set_page_config(
     page_title="News Classifier — Phân loại tin tức tiếng Việt",
@@ -78,7 +79,7 @@ def class_badge(label: str, size: int = 24) -> str:
 
 
 # Import parser của bước 4; app chỉ dùng cho tính năng dán link.
-sys.path.insert(0, str(ROOT / "crawl"))
+sys.path.insert(0, str(PROJECT_ROOT / "crawl"))
 try:  # pragma: no cover - phụ thuộc môi trường
     from step4_parsers import parse_article
 except Exception:  # pragma: no cover
@@ -137,7 +138,7 @@ def get_explanation(model_id: str, processed: str):
 
 @st.cache_data(show_spinner=False)
 def get_top_terms():
-    path = ROOT / "outputs" / "eda" / "statistics" / "10_chi2_top_terms.csv"
+    path = PROJECT_ROOT / "outputs" / "eda" / "statistics" / "10_chi2_top_terms.csv"
     if not path.exists():
         return None
     return pd.read_csv(path, encoding="utf-8-sig", index_col=0)
@@ -147,7 +148,7 @@ def get_top_terms():
 # CSS / thành phần HTML nhỏ
 # ======================================================================
 def inject_css():
-    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    css = (APP_DIR / "assets" / "style.css").read_text(encoding="utf-8")
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 

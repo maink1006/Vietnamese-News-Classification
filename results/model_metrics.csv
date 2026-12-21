@@ -1,5 +1,0 @@
-﻿model_id,model_name,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,log_loss,inference_ms_test,inference_ms_per_article
-naive_bayes,Naive Bayes,0.9105,0.9123,0.91,0.9096,0.9142,0.9105,0.9108,0.3553,0.575,0.00065
-logistic_regression,Logistic Regression,0.9332,0.9331,0.9333,0.9324,0.935,0.9332,0.9333,0.2169,0.516,0.00058
-svm,SVM,0.9366,0.936,0.9367,0.9359,0.9374,0.9366,0.9365,0.2119,2.884,0.00327
-mlp,MLP,0.9377,0.9374,0.9377,0.9369,0.9392,0.9377,0.9378,0.1975,34.562,0.03914
