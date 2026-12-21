@@ -46,8 +46,11 @@ Chia phân tầng theo tỷ lệ **70 / 15 / 15** (tổng 5.898 bài báo, 8 chu
 | Train | 4.129 | `split_data/train.csv` | `vectorization/X_train_tfidf.npz` |
 | Validation | 886 | `split_data/val.csv` | `vectorization/X_val_tfidf.npz` |
 | Test | 883 | `split_data/test.csv` | `vectorization/X_test_tfidf.npz` |
+## 3. Cài đặt & chạy
 
-# 3. Cài đặt & chạy
+> **Lưu ý trước khi chạy:**
+> - Toàn bộ các lệnh Python bên dưới cần chạy tại **thư mục gốc** `Vietnamese-News-Classification/` (không `cd` vào từng thư mục con).
+> - Khuyến nghị dùng đúng phiên bản Python mà nhóm đã kiểm thử: `[điền kết quả lệnh python --version]`.
 
 ```bash
 # 1. Clone repository về máy
@@ -58,25 +61,37 @@ cd Vietnamese-News-Classification
 python -m venv .venv
 # Windows (PowerShell):
 .venv\Scripts\Activate.ps1
+# (Nếu PowerShell báo lỗi ExecutionPolicy, chạy:
+#  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process)
+# Windows (Command Prompt - CMD):
+# .venv\Scripts\activate.bat
 # macOS / Linux:
 # source .venv/bin/activate
 
 # 3. Cài đặt thư viện
 pip install -r requirements.txt
 
-# 4. Chia dữ liệu & vector hóa TF-IDF (repo đã có sẵn kết quả)
+# 4. Chia dữ liệu & vector hóa TF-IDF (tùy chọn — repo đã có sẵn kết quả)
 python split_data/split_data.py
 python vectorization/tfidf.py
 
 # 5. Huấn luyện & đánh giá các mô hình
-# Logistic Regression: mở và chạy Logistic_Regression/Logistic Regression.ipynb
+# (tune_*.py là tùy chọn nếu chỉ muốn đánh giá lại với best_params.json có sẵn)
 python naivebayes/naive_bayes.py
+
 python svm/tune_svm.py
 python svm/train_eval_svm.py
+
 python deeplearning/tune_mlp.py
 python deeplearning/train_eval_mlp.py
+
+# Logistic Regression: chạy bằng Jupyter Notebook hoặc VS Code (chọn kernel .venv)
+# File: Logistic_Regression/Logistic Regression.ipynb
 ```
 
+> **Ghi chú về pipeline trước & file đầu ra:**
+> - Các bước **thu thập, kiểm định, tiền xử lý và EDA** đã có sẵn dữ liệu đầu ra (`data/processed/news_dataset.csv`, `data_preprocessed/news_dataset_preprocessed.csv`). Nếu muốn xem lại quy trình, mở theo thứ tự: `notebooks/01_khao_sat_nguon.ipynb` → `05_ra_soat_chat_luong.ipynb`, `notebooks/preprocessing_vietnamese_news.ipynb`, và `EDA_data_preprocessed/EDA.ipynb`.
+> - Để giữ nguyên khả năng tương thích đường dẫn trong code gốc, khi chạy lại các script mô hình, file đầu ra mới sẽ được lưu trực tiếp trong `naivebayes/`, `svm/`, `deeplearning/`, `Logistic_Regression/` .
 ## 4. Kết quả đánh giá (Validation & Test)
 
 | Mô hình | Cấu hình tốt nhất | Val Accuracy | Val F1-Macro | Test Accuracy | Test F1-Macro |
