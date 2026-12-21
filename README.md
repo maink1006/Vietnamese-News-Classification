@@ -1,6 +1,11 @@
-﻿# Vietnamese News Classification
+﻿# Vietnamese-News-Classification
+**Đồ án kết thúc học phần [Mã học phần]: [Tên học phần]** *Đại học Kinh tế TP. Hồ Chí Minh - Trường Công nghệ và Thiết kế UEH*
+---
+## Đề tài: PHÂN LOẠI TIN TỨC TIẾNG VIỆT (VIETNAMESE NEWS CLASSIFICATION)
 
-Đồ án phân loại tin tức tiếng Việt theo 8 chuyên mục (*Công nghệ, Du lịch, Giáo dục, Kinh tế, Pháp luật, Sức khỏe, Thế giới, Thể thao*) từ 5 nguồn báo điện tử (*VnExpress, Dân Trí, Tuổi Trẻ, Thanh Niên, VietnamNet*), sử dụng đặc trưng **TF-IDF** và so sánh 4 mô hình: **Logistic Regression**, **Naive Bayes**, **SVM** và **Multi-Layer Perceptron (MLP)**.
+**Đề tài:** Thu thập, kiểm định và tiền xử lý dữ liệu tin tức tiếng Việt từ 5 nguồn báo điện tử (*VnExpress, Dân Trí, Tuổi Trẻ, Thanh Niên, VietnamNet*) thuộc 8 chuyên mục (*Công nghệ, Du lịch, Giáo dục, Kinh tế, Pháp luật, Sức khỏe, Thế giới, Thể thao*). Xây dựng pipeline trích xuất đặc trưng **TF-IDF**, đồng thời huấn luyện, tinh chỉnh siêu tham số và so sánh hiệu năng giữa 4 mô hình: **Multinomial Naive Bayes**, **Logistic Regression**, **LinearSVC (SVM)** và **Multi-Layer Perceptron (MLP)**.
+
+**Yêu cầu:** Hoàn thiện toàn bộ pipeline từ thu thập dữ liệu đến đánh giá mô hình trên tập dữ liệu chia phân tầng 70/15/15 (5.898 bài viết), lưu trữ mã nguồn, kết quả thực nghiệm và biểu đồ minh họa rõ ràng để dễ tái lập và chấm điểm.
 
 ## 1. Cấu trúc thư mục
 
@@ -42,17 +47,29 @@ Chia phân tầng theo tỷ lệ **70 / 15 / 15** (tổng 5.898 bài báo, 8 chu
 | Validation | 886 | `split_data/val.csv` | `vectorization/X_val_tfidf.npz` |
 | Test | 883 | `split_data/test.csv` | `vectorization/X_test_tfidf.npz` |
 
-## 3. Cài đặt & chạy
+# 3. Cài đặt & chạy
 
 ```bash
+# 1. Clone repository về máy
+git clone [https://github.com/maink1006/Vietnamese-News-Classification.git](https://github.com/maink1006/Vietnamese-News-Classification.git)
+cd Vietnamese-News-Classification
+
+# 2. (Khuyến nghị) Tạo và kích hoạt môi trường ảo
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+# 3. Cài đặt thư viện
 pip install -r requirements.txt
 
-# 1. Chia dữ liệu & vector hóa TF-IDF (repo đã có sẵn kết quả)
+# 4. Chia dữ liệu & vector hóa TF-IDF (repo đã có sẵn kết quả)
 python split_data/split_data.py
 python vectorization/tfidf.py
 
-# 2. Huấn luyện & đánh giá các mô hình
-# Logistic Regression: chạy Logistic_Regression/Logistic Regression.ipynb
+# 5. Huấn luyện & đánh giá các mô hình
+# Logistic Regression: mở và chạy Logistic_Regression/Logistic Regression.ipynb
 python naivebayes/naive_bayes.py
 python svm/tune_svm.py
 python svm/train_eval_svm.py
@@ -69,4 +86,9 @@ python deeplearning/train_eval_mlp.py
 | SVM | `LinearSVC_C1.0_hinge_none` (`C=1.0`, `loss=hinge`) | 0.9312 | 0.9300 | 0.9343 | 0.9334 |
 | **MLP (Deep Learning)** | `MLP_2L_Batch32` (`[256, 128]`, dropout `0.5`, lr `0.0005`, bs `32`) | **0.9334** | **0.9317** | **0.9377** | **0.9369** |
 
-> *Ghi chú:* Trên tập Test, MLP đạt hiệu năng cao nhất (Accuracy `0.9377`, F1-Macro `0.9369`), nhỉnh hơn LinearSVC (`+0.34%` Accuracy, `+0.35%` F1-Macro), Logistic Regression (`+0.45%` Accuracy, `+0.45%` F1-Macro) và MultinomialNB (`+2.72%` Accuracy, `+2.73%` F1-Macro). Điểm Validation của Logistic Regression xem chi tiết tại `Logistic_Regression/results/tuning_comparison.csv`.
+## 5. Kết quả đạt được
+
+* **Bộ dữ liệu sạch, cân bằng và tái lập được:** Thu thập và kiểm định **5.898 bài báo tiếng Việt** từ 5 nguồn báo thuộc 8 chuyên mục, đã xử lý trùng lặp/rò rỉ dữ liệu, tiền xử lý tiếng Việt và chia phân tầng 70/15/15 (Train 4.129, Val 886, Test 883).
+* **Mô hình đạt độ chính xác cao nhất:** **MLP (`MLP_2L_Batch32`)** dẫn đầu trên tập Test với **Accuracy 93.77%** và **F1-Macro 93.69%**, nhỉnh hơn LinearSVC (93.43%), Logistic Regression (93.32%) và cao hơn rõ rệt so với Multinomial Naive Bayes (91.05%).
+* **Tối ưu tốc độ với mô hình tuyến tính:** **LinearSVC** đạt kết quả sát MLP (chênh chỉ 0.34% Accuracy) nhưng cực nhẹ — huấn luyện ~**0.17 giây** và dự đoán toàn bộ tập Test ~**0.0005 giây**; phù hợp khi cần triển khai nhanh, ít tài nguyên.
+* **Mã nguồn gọn gàng, dễ đánh giá:** Toàn bộ pipeline (thu thập → kiểm định → EDA → vector hóa → 4 mô hình), file mô hình, bảng số liệu và biểu đồ được sắp xếp rõ ràng, sẵn sàng chạy lại để kiểm chứng.
