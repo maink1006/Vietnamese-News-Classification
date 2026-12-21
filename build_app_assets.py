@@ -1,19 +1,3 @@
-"""Sinh dữ liệu thật cho app So sánh mô hình.
-
-Chạy bằng .venv Python 3.12:
-    .venv/bin/python build_app_assets.py
-
-Sinh ra trong results/:
-  - model_metrics.csv          : Acc / Precision / Recall / F1 / thời gian suy luận
-  - per_class_metrics.csv      : chỉ số từng lớp của từng model
-  - test_predictions.csv       : dự đoán 4 model trên 883 bài test + ca bất đồng
-  - test_probabilities.npz     : xác suất 8 lớp của 4 model (883 × 8)
-  - disagreement_summary.json  : thống kê bất đồng dự đoán
-  - dataset_stats.json         : thống kê dữ liệu cho trang Thống kê
-  - sample_articles.json       : vài bài test thật dùng làm tin mẫu trên UI
-  - benchmark_info.json        : phạm vi đo thời gian suy luận
-"""
-
 from __future__ import annotations
 
 import json
@@ -79,7 +63,7 @@ def main():
     audit = pd.read_csv(
         ROOT / "data" / "audit" / "news_dataset_reviewed.csv",
         encoding="utf-8-sig",
-        usecols=["ID", "Title", "Content", "Source", "Label", "Split"],
+        usecols=["ID", "Title", "Content", "Source", "Label", "Split", "URL"],
     )
     meta = test[["ID"]].merge(audit, on="ID", how="left", validate="one_to_one")
     assert meta["Title"].notna().all(), "Thiếu Title cho một số bài test"
@@ -131,7 +115,7 @@ def main():
             {
                 "model_id": model_id,
                 "model_name": info["name"],
-                "inference_ms_883": round(elapsed * 1000.0, 3),
+                "inference_ms_test": round(elapsed * 1000.0, 3),
                 "inference_ms_per_article": round(elapsed * 1000.0 / len(test), 5),
             }
         )
@@ -168,7 +152,7 @@ def main():
             "recall_weighted",
             "f1_weighted",
             "log_loss",
-            "inference_ms_883",
+            "inference_ms_test",
             "inference_ms_per_article",
         ]
     ]
@@ -257,7 +241,7 @@ def main():
     ].copy()
     content_full = dict(zip(meta["ID"], meta["Content"]))
     samples = []
-    for label in ["Kinh tế", "Thể thao", "Công nghệ", "Giáo dục", "Sức khỏe", "Du lịch"]:
+    for label in LABELS:
         sub = candidates[candidates["True_Label"] == label]
         if sub.empty:
             continue
@@ -276,10 +260,35 @@ def main():
                 "source": str(row["Source"]),
             }
         )
-        if len(samples) == 4:
+        if len(samples) == 8:
             break
     (RES / "sample_articles.json").write_text(
         json.dumps(samples, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    # Link mẫu: một bài đã được cả 4 model dự đoán đúng cho mỗi nguồn báo.
+    url_by_id = dict(zip(meta["ID"], meta["URL"]))
+    link_candidates = out[out["n_correct"] == len(MODEL_IDS)].copy()
+    link_candidates["URL"] = link_candidates["ID"].map(url_by_id)
+    sample_links = []
+    used_link_labels = set()
+    for site in ["VnExpress", "TuoiTre", "ThanhNien", "DanTri", "VietnamNet"]:
+        sub = link_candidates[link_candidates["Source"] == site]
+        if sub.empty:
+            continue
+        diverse = sub[~sub["True_Label"].isin(used_link_labels)]
+        row = (diverse if not diverse.empty else sub).iloc[0]
+        used_link_labels.add(str(row["True_Label"]))
+        sample_links.append(
+            {
+                "site": site,
+                "url": str(row["URL"]),
+                "title": str(row["Title"]),
+                "true_label": str(row["True_Label"]),
+            }
+        )
+    (RES / "sample_links.json").write_text(
+        json.dumps(sample_links, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     benchmark_info = {

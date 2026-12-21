@@ -22,10 +22,9 @@ html, body, .stApp, [class*="css"] {
 .stApp {
   background-color: var(--nc-bg);
   background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.45), transparent),
-    radial-gradient(1.5px 1.5px at 140px 90px, rgba(242,185,75,0.5), transparent),
-    radial-gradient(1px 1px at 80px 160px, rgba(255,255,255,0.35), transparent);
-  background-size: 190px 200px;
+    radial-gradient(900px 600px at 6% -8%, rgba(116, 85, 245, 0.18), transparent 62%),
+    radial-gradient(900px 620px at 102% 2%, rgba(242, 185, 75, 0.075), transparent 60%),
+    linear-gradient(180deg, #10111B 0%, #0d0e17 100%);
   background-attachment: fixed;
   color: var(--nc-tx);
 }
@@ -578,3 +577,108 @@ div[data-testid="stTab"] .react-aria-SelectionIndicator {
   font-size: 11px;
   white-space: nowrap;
 }
+
+/* Giải thích dự đoán cho từng input */
+.nc-explain-lead {
+  color: var(--nc-mu);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 2px 0 12px;
+}
+.nc-explain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 4px;
+}
+.nc-explain-col {
+  background: rgba(27,28,43,0.6);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.nc-explain-col h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nc-tx);
+}
+.nc-explain-col.pos h4 { color: var(--nc-ok); }
+.nc-explain-col.neg h4 { color: var(--nc-bad); }
+.nc-explain-row {
+  display: grid;
+  grid-template-columns: 123px 1fr 62px;
+  gap: 8px;
+  align-items: center;
+  margin: 7px 0;
+}
+.nc-explain-term {
+  font-size: 11px;
+  color: #e3e4f2;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.nc-explain-track {
+  height: 8px;
+  background: #0e0f19;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.nc-explain-fill { height: 100%; border-radius: 6px; }
+.nc-explain-fill.pos { background: linear-gradient(90deg, #237355, var(--nc-ok)); }
+.nc-explain-fill.neg { background: linear-gradient(90deg, #72303c, var(--nc-bad)); }
+.nc-explain-score {
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #d7d8e8;
+  white-space: nowrap;
+}
+.nc-explain-col.pos .nc-explain-score { color: var(--nc-ok); }
+.nc-explain-col.neg .nc-explain-score { color: var(--nc-bad); }
+.nc-explain-empty { color: var(--nc-mu); font-size: 11px; }
+.nc-margin-note {
+  margin: 4px 0 10px;
+  color: var(--nc-mu);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.nc-tfidf-chips { margin: 8px 0 4px; }
+.nc-tfidf-chips .nc-chip { margin: 3px 5px 3px 0; }
+
+@media (max-width: 900px) {
+  .nc-explain-grid { grid-template-columns: 1fr; }
+}
+
+/* Badge SVG chuyên mục (thay emoji trong kết quả chính) */
+.nc-class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 50%;
+  color: var(--nc-class);
+  border: 1px solid var(--nc-class);
+  background: rgba(255,255,255,0.035);
+  flex: 0 0 auto;
+}
+.nc-class-badge svg { width: 64%; height: 64%; display: block; }
+.nc-result-icon .nc-class-badge { margin: 0 auto 4px; box-shadow: 0 0 26px color-mix(in srgb, var(--nc-class) 28%, transparent); }
+.nc-prob-name .nc-class-badge { margin-right: 4px; vertical-align: -3px; }
+
+/* Highlight token trực tiếp trên văn bản gốc */
+.nc-highlight-box {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  color: #c9cadd;
+  font-size: 13px;
+  background: rgba(12,13,22,0.55);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+mark.nc-hl { padding: 0 2px; border-radius: 4px; color: inherit; }
+mark.nc-hl.pos { background: rgba(64,217,154,0.23); color: #bfffe4; }
+mark.nc-hl.neg { background: rgba(240,100,121,0.25); color: #ffc8d1; }

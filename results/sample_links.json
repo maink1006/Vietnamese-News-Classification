@@ -1,0 +1,32 @@
+[
+  {
+    "site": "VnExpress",
+    "url": "https://vnexpress.net/gia-vang-the-gioi-mat-moc-3-600-usd-5146847.html",
+    "title": "Giá vàng thế giới mất mốc 3.600 USD",
+    "true_label": "Kinh tế"
+  },
+  {
+    "site": "TuoiTre",
+    "url": "https://tuoitre.vn/ong-trump-ca-ngoi-hoi-nghi-apec-cham-12-diem-tren-thang-tu-0-den-10-10026112007205517.htm",
+    "title": "Ông Trump ca ngợi Hội nghị APEC, chấm 12 điểm trên thang từ 0 đến 10",
+    "true_label": "Thế giới"
+  },
+  {
+    "site": "ThanhNien",
+    "url": "https://thanhnien.vn/hagl-la-khac-tinh-cua-clb-thanh-hoa-185261119135507462.htm",
+    "title": "HAGL là 'khắc tinh' của CLB Thanh Hóa",
+    "true_label": "Thể thao"
+  },
+  {
+    "site": "DanTri",
+    "url": "https://dantri.com.vn/phap-luat/xet-xu-cuu-chu-tich-cong-ty-thanh-nien-lua-dao-498-ty-dong-cua-pvcombank-20261119133149715.htm",
+    "title": "Xét xử cựu Chủ tịch Công ty Thanh Niên lừa đảo 498 tỷ đồng của PVcombank",
+    "true_label": "Pháp luật"
+  },
+  {
+    "site": "VietnamNet",
+    "url": "https://vietnamnet.vn/dai-hoc-monash-vao-top-21-the-gioi-ve-phat-trien-ben-vung-tang-16-bac-2577028.html",
+    "title": "Đại học Monash vào Top 21 thế giới về phát triển bền vững, tăng 16 bậc",
+    "true_label": "Giáo dục"
+  }
+]

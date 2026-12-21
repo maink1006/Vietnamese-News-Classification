@@ -3,8 +3,10 @@
 Ứng dụng demo phân loại tin tức tiếng Việt thành 8 chuyên mục bằng 4 mô hình đã huấn luyện:
 Naive Bayes, Logistic Regression, SVM (LinearSVC + sigmoid calibration) và MLP.
 
-Giao diện lấy cảm hứng từ `News Classifier.html`; toàn bộ số liệu, xác suất, confusion matrix
-và phân tích khác biệt là kết quả thật trên 883 bài test.
+Điểm nhấn: sau khi nhập văn bản/link, app không chỉ trả nhãn mà còn **giải thích dựa vào
+chính bài vừa nhập** — xác suất 8 lớp, token ảnh hưởng, highlight trên văn bản gốc,
+thống kê đầu vào và so sánh các mô hình trên cùng bài đó. Các phân tích của toàn bộ
+5.898 bài được gom vào tab **Giới thiệu**.
 
 ## Chạy app
 
@@ -14,11 +16,7 @@ source .venv/bin/activate
 streamlit run app.py
 ```
 
-Hoặc không kích hoạt venv:
-
-```bash
-.venv/bin/streamlit run app.py
-```
+Hoặc không kích hoạt venv: `.venv/bin/streamlit run app.py`.
 
 Nếu chưa có `.venv`:
 
@@ -30,82 +28,95 @@ python -m pip install -r requirements.txt
 ```
 
 > **Kernel/IDE phải trỏ vào `.venv/bin/python`** (Python 3.12.16). Python 3.12 Homebrew
-> của hệ thống chỉ có `numpy`, không có các thư viện app.
-> `.venv/` đã được thêm vào `.gitignore` (khoảng 2 GB, không commit).
+> hệ thống chỉ có `numpy`; `.venv/` đã nằm trong `.gitignore` (không commit).
 
-## Các file app
+## Cấu trúc giao diện
+
+Sidebar chỉ còn 3 mục: **Phân loại**, **Lịch sử**, **Giới thiệu**.
+
+### Phân loại — phân tích gắn với bài đang nhập
+
+1. Nhập tiêu đề + nội dung (hoặc link) → chọn mô hình → **Phân tích**.
+2. **8 tin mẫu** (đủ 8 chủ đề) và **5 link mẫu** (mỗi báo 1 link); mẫu có nhãn gốc để đối chiếu.
+3. Kết quả:
+   - Nhãn dự đoán, confidence, top-1/top-2 gap, entropy. Cảnh báo khi confidence < 55%
+     hoặc entropy > 0,65; cảnh báo với văn bản quá ngắn / không có dấu tiếng Việt.
+   - **Xác suất 8 lớp** dạng thanh ngang + badge SVG theo chuyên mục.
+   - **Token ảnh hưởng đến dự đoán** (top ủng hộ / kéo xuống):
+     - Naive Bayes: chênh lệch log xác suất token.
+     - LR/SVM: chênh lệch hệ số nhân TF-IDF (SVM trung bình 5 fold LinearSVC).
+     - MLP: gradient × input của **chênh lệch xác suất nhãn dự đoán − nhãn gần nhất**
+       (cùng ý nghĩa với NB/LR/SVM).
+   - **Highlight xanh/đỏ trực tiếp trên văn bản gốc** và bảng top token TF-IDF.
+   - **Thời gian tách riêng**: tải trang (nếu link) · tiền xử lý · vector hóa TF-IDF · suy luận model.
+   - Với “So sánh tất cả”: bảng nhãn/độ tin cậy/thời gian, bảng 8 lớp × 4 model, bỏ phiếu đa số,
+     và chọn model để xem giải thích + highlight.
+4. Đổi model/văn bản sau khi đã phân tích → banner nhắc kết quả đang cũ, bấm Phân tích lại.
+5. Khi chọn tin mẫu: giữ `true_label` để hiện badge **✓ Đúng nhãn gốc / ✗ Sai nhãn gốc**;
+   edit văn bản sẽ reset nhãn gốc. Sau khi bấm Phân tích, trang tự cuộn xuống kết quả.
+
+### Giới thiệu — 4 tab con
+
+- **Tổng quan**: bài toán, pipeline, 4 model, lưu ý sử dụng.
+- **Thống kê dữ liệu**: 5.898 bài, 8 nhãn, 5 nguồn; split 4.129/886/883; phân bố nhãn/nguồn
+  (dùng chung thang 0–100% tổng số bài); top token chi-square đã bỏ dấu `_`.
+- **So sánh mô hình**: Accuracy/Precision/Recall/F1 (macro & weighted), log loss; biểu đồ
+  cột trục 0–100% có nhãn số, không cắt trục; thời gian suy luận; confusion matrix từng model;
+  F1 từng lớp.
+- **Phân tích khác biệt**: 67/883 ca bất đồng; bảng ca bất đồng tô xanh/đỏ theo đúng/sai,
+  chọn checkbox ở đầu dòng để xem chi tiết; xác suất 8 lớp của 4 model.
+  Câu về cặp nhầm lẫn được tính động từ dữ liệu, không hard-code.
+
+### Lịch sử
+
+- 4 thẻ nhanh: số lượt phân tích, chủ đề phổ biến, độ tin cậy trung bình, số chủ đề đã gặp.
+- Có `batch_id` để gom 4 dòng của cùng một lần “So sánh tất cả” và cột “Nhóm” đồng thuận.
+- Bấm chọn lần phân tích → **Xem lại chi tiết** (mở lại đúng input, model, kết quả, nhãn gốc).
+- Tìm kiếm/lọc theo nhãn & model; **CSV tải về là bảng đang lọc**; xóa lịch sử phiên.
+
+## File app
 
 | File | Vai trò |
 |---|---|
-| `app.py` | Toàn bộ giao diện Streamlit: Dashboard, So sánh mô hình, Phân tích khác biệt, Thống kê, Lịch sử, Giới thiệu |
-| `preprocessing.py` | Tách từ cell 7 của notebook; giữ nguyên pipeline cũ đã tạo `split_data` (underthesea, `_WORD`, stopwords, giữ từ phủ định) |
-| `predictor.py` | Nạp vectorizer + 4 model, align xác suất theo 8 nhãn, dự đoán đơn/all |
-| `build_app_assets.py` | Sinh `results/` từ model + test split: metrics, dự đoán, xác suất, thống kê bất đồng, tin mẫu |
-| `results/` | Tài nguyên đã sinh sẵn cho app (metrics, test predictions, xác suất, dataset stats) |
-| `assets/style.css` | Giao diện tối tím neon + vàng gold |
-| `.streamlit/config.toml` | Theme dark, ẩn Deploy button |
-| `requirements.txt` | Phiên bản thư viện đã kiểm thử trên Python 3.12 |
+| `app.py` | Toàn bộ giao diện: Phân loại · Lịch sử · Giới thiệu (4 tab) |
+| `preprocessing.py` | Tách từ cell 7 notebook; pipeline cũ tạo `split_data` |
+| `predictor.py` | Nạp model, dự đoán, xác suất, explain (`explain_prediction`), top TF-IDF |
+| `build_app_assets.py` | Sinh metrics, test predictions, xác suất, sample articles + link samples |
+| `results/` | model_metrics, per_class_metrics, test_predictions, probabilities, samples... |
+| `assets/style.css` | Giao diện tối tím neon + vàng gold, badge SVG, highlight token |
+| `.streamlit/config.toml` | Theme dark |
+| `requirements.txt` | Thư viện cho pipeline và app (đã gồm Streamlit + Altair) |
 
-## Tính năng chính
-
-### Dashboard
-- Dán **tiêu đề + nội dung** hoặc nhập **link** từ 5 báo: VnExpress, Tuổi Trẻ, Thanh Niên, Dân Trí, VietnamNet.
-- Dùng parser sẵn có `crawl/step4_parsers.py` (`parse_article`) cho link.
-- Chọn 1 trong 4 mô hình, hoặc **So sánh tất cả**.
-- Hiển thị nhãn dự đoán, độ tin cậy, **xác suất của cả 8 lớp** (thanh ngang sắp xếp theo xác suất).
-- Khi so sánh tất cả: bảng dự đoán 4 mô hình + bảng xác suất 8 lớp × 4 mô hình + bỏ phiếu đa số.
-- 4 tin mẫu thật từ tập test được chọn sẵn để bấm thử; link nhập có thể lỗi mạng → vẫn có thể dán nội dung.
-
-### So sánh mô hình (`883` bài test)
-1. **Accuracy, Precision, Recall, F1** (macro; kèm F1 weighted, log loss) — bảng có highlight giá trị tốt nhất.
-2. Grouped bar chart 4 chỉ số cho 4 mô hình.
-3. **Thời gian suy luận** trên cùng 883 bài (median 5 lần, 1 warm-up; không gồm tiền xử lý/TF-IDF).
-4. **Confusion matrix** cho từng mô hình — 8×8, số bài + tỷ lệ theo hàng; kèm top cặp nhầm lẫn.
-5. F1 từng lớp cho 4 mô hình; bảng per-class chi tiết; tải `model_metrics.csv`.
-
-### Phân tích khác biệt
-- 67/883 ca bất đồng (7,59%); 785 ca cả 4 mô hình đều đúng; 36 ca cả 4 đều sai.
-- Phân bố số mô hình đúng, tỷ lệ đồng thuận từng cặp, nhãn nào gây bất đồng nhiều nhất.
-- Bảng 67 ca bất đồng, lọc theo nhãn thật.
-- Chọn một ca để xem: dự đoán + độ tin cậy từng mô hình, **xác suất 8 lớp × 4 mô hình**, nội dung trích, giải thích vì sao các mô hình có thể khác nhau.
-
-### Thống kê dữ liệu
-- 5.898 bài, 8 chủ đề, 5 nguồn, 10.000 đặc trưng TF-IDF.
-- Phân chia canonical: 4.129 train / 886 validation / 883 test.
-- Phân bố nhãn, phân bố nguồn báo, token/bài trung bình.
-- Từ khóa đặc trưng theo nhãn (chi-square).
-
-### Lịch sử
-- Lưu các lượt phân loại trong **phiên hiện tại** (`st.session_state`), tìm kiếm/lọc theo nhãn & mô hình, tải CSV, xóa lịch sử phiên.
-- Khi chọn "So sánh tất cả", lịch sử ghi 4 dòng (mỗi mô hình một dòng).
-
-## Sinh lại tài nguyên (khi đổi model hoặc dữ liệu test)
+## Sinh lại tài nguyên
 
 ```bash
 source .venv/bin/activate
 python build_app_assets.py
 ```
 
-Script đọc:
-- `split_data/test.csv` + `vectorization/X_test_tfidf.npz`
-- 4 model trong `naivebayes/`, `Logistic_Regression/`, `svm/`, `deeplearning/`
-- `data/audit/news_dataset_reviewed.csv` (Title/Content/Source cho ví dụ)
-- `data_preprocessed/news_dataset_preprocessed.csv` (thống kê token)
-
-Sau khi chạy, `results/` được cập nhật và app đọc lại (cache `st.cache_data`; refresh trang nếu cần).
+Script đọc `split_data/test.csv` + `vectorization/X_test_tfidf.npz`, 4 model (các thư mục
+`artifacts/` sau refactor), `data/audit/news_dataset_reviewed.csv` và
+`data_preprocessed/news_dataset_preprocessed.csv`. Sau đó cập nhật `results/` gồm cả
+`sample_articles.json` (8 mẫu) và `sample_links.json` (5 link mẫu).
 
 ## Lưu ý
-- SVM trong app dùng `svm/svm_calibrated_classifier.pkl` + `svm_label_encoder.pkl` (không dùng bản LinearSVC gốc không có xác suất).
-- MLP cần TensorFlow; lần đầu dự đoán sẽ nạp model (chậm hơn vài giây).
-- Cảnh báo `InconsistentVersionWarning` của sklearn khi load vectorizer/NB/label encoder được bỏ qua trong `predictor.py`; dự đoán đã kiểm tra khớp métric (MLP 93,77%; SVM 93,66%; LR 93,32%; NB 91,05%).
+
+- SVM dùng `svm/svm_calibrated_classifier.pkl` + `svm/artifacts/svm_label_encoder.pkl`.
+- MLP cần TensorFlow; lần đầu nạp model sẽ chậm hơn.
+- Điểm đóng góp token là **giải thích tương đối theo model**, không phải quan hệ nhân quả.
 - Lịch sử chỉ trong phiên; tải lại trang sẽ mất.
+- Chưa có upload CSV/TXT để phân loại hàng loạt (batch) — là hướng mở rộng nếu cần.
 
-## Ảnh giao diện (chụp từ app đang chạy)
+## Ảnh giao diện
 
-| Dashboard | So sánh mô hình |
+| Phân loại | Kết quả + giải thích + highlight |
 |---|---|
-| ![Dashboard](screenshots/app_dashboard.png) | ![So sánh mô hình](screenshots/app_compare.png) |
+| ![Phân loại](screenshots/app_dashboard.png) | ![Kết quả và giải thích](screenshots/app_explanation.png) |
 
-| Phân tích khác biệt | Thời gian suy luận |
+| So sánh mô hình | Thời gian suy luận |
 |---|---|
-| ![Phân tích khác biệt](screenshots/app_disagreement.png) | ![Thời gian suy luận](screenshots/app_inference_time.png) |
+| ![So sánh mô hình](screenshots/app_compare.png) | ![Thời gian suy luận](screenshots/app_inference_time.png) |
+
+| Phân tích khác biệt | Thống kê dữ liệu |
+|---|---|
+| ![Phân tích khác biệt](screenshots/app_disagreement.png) | ![Thống kê dữ liệu](screenshots/app_about_stats.png) |

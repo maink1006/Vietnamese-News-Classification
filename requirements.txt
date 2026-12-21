@@ -12,3 +12,7 @@ requests
 beautifulsoup4
 lxml
 underthesea
+
+# App Streamlit (News Classifier)
+streamlit==1.68.0
+altair==6.4.0
