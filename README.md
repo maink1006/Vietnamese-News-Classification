@@ -92,18 +92,5 @@ python deeplearning/train_eval_mlp.py
 > **Ghi chú về pipeline trước & file đầu ra:**
 > - Các bước **thu thập, kiểm định, tiền xử lý và EDA** đã có sẵn dữ liệu đầu ra (`data/processed/news_dataset.csv`, `data_preprocessed/news_dataset_preprocessed.csv`). Nếu muốn xem lại quy trình, mở theo thứ tự: `notebooks/01_khao_sat_nguon.ipynb` → `05_ra_soat_chat_luong.ipynb`, `notebooks/preprocessing_vietnamese_news.ipynb`, và `EDA_data_preprocessed/EDA.ipynb`.
 > - Để giữ nguyên khả năng tương thích đường dẫn trong code gốc, khi chạy lại các script mô hình, file đầu ra mới sẽ được lưu trực tiếp trong `naivebayes/`, `svm/`, `deeplearning/`, `Logistic_Regression/` .
-## 4. Kết quả đánh giá (Validation & Test)
 
-| Mô hình | Cấu hình tốt nhất | Val Accuracy | Val F1-Macro | Test Accuracy | Test F1-Macro |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Naive Bayes | `MultinomialNB(alpha=0.01)` | 0.9086 | 0.9068 | 0.9105 | 0.9096 |
-| Logistic Regression | `LR_C10_NoWeight` (`C=10.0`, `class_weight=None`) | — | — | 0.9332 | 0.9324 |
-| SVM | `LinearSVC_C1.0_hinge_none` (`C=1.0`, `loss=hinge`) | 0.9312 | 0.9300 | 0.9343 | 0.9334 |
-| **MLP (Deep Learning)** | `MLP_2L_Batch32` (`[256, 128]`, dropout `0.5`, lr `0.0005`, bs `32`) | **0.9334** | **0.9317** | **0.9377** | **0.9369** |
 
-## 5. Kết quả đạt được
-
-* **Bộ dữ liệu sạch, cân bằng và tái lập được:** Thu thập và kiểm định **5.898 bài báo tiếng Việt** từ 5 nguồn báo thuộc 8 chuyên mục, đã xử lý trùng lặp/rò rỉ dữ liệu, tiền xử lý tiếng Việt và chia phân tầng 70/15/15 (Train 4.129, Val 886, Test 883).
-* **Mô hình đạt độ chính xác cao nhất:** **MLP (`MLP_2L_Batch32`)** dẫn đầu trên tập Test với **Accuracy 93.77%** và **F1-Macro 93.69%**, nhỉnh hơn LinearSVC (93.43%), Logistic Regression (93.32%) và cao hơn rõ rệt so với Multinomial Naive Bayes (91.05%).
-* **Tối ưu tốc độ với mô hình tuyến tính:** **LinearSVC** đạt kết quả sát MLP (chênh chỉ 0.34% Accuracy) nhưng cực nhẹ — huấn luyện ~**0.17 giây** và dự đoán toàn bộ tập Test ~**0.0005 giây**; phù hợp khi cần triển khai nhanh, ít tài nguyên.
-* **Mã nguồn gọn gàng, dễ đánh giá:** Toàn bộ pipeline (thu thập → kiểm định → EDA → vector hóa → 4 mô hình), file mô hình, bảng số liệu và biểu đồ được sắp xếp rõ ràng, sẵn sàng chạy lại để kiểm chứng.
