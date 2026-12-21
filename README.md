@@ -1,0 +1,72 @@
+﻿# Vietnamese News Classification
+
+Đồ án phân loại tin tức tiếng Việt theo 8 chuyên mục (*Công nghệ, Du lịch, Giáo dục, Kinh tế, Pháp luật, Sức khỏe, Thế giới, Thể thao*) từ 5 nguồn báo điện tử (*VnExpress, Dân Trí, Tuổi Trẻ, Thanh Niên, VietnamNet*), sử dụng đặc trưng **TF-IDF** và so sánh 4 mô hình: **Logistic Regression**, **Naive Bayes**, **SVM** và **Multi-Layer Perceptron (MLP)**.
+
+## 1. Cấu trúc thư mục
+
+```text
+Vietnamese-News-Classification/
+├── crawl/                         # Script thu thập, làm sạch & kiểm định dữ liệu (step1–step5)
+├── research/                      # Script & dữ liệu thô khảo sát nguồn báo
+├── data/
+│   ├── step3/, step4/             # URL ứng viên, bài viết thô, checkpoint & log
+│   ├── audit/                     # Kết quả kiểm tra trùng lặp, nhãn, ngày & leakage
+│   └── processed/                 # news_dataset.csv
+├── data_preprocessed/             # news_dataset_preprocessed.csv
+├── split_data/                    # split_data.py, train.csv, val.csv, test.csv
+├── vectorization/                 # tfidf.py, tfidf_vectorizer.pkl, X_*_tfidf.npz
+├── notebooks/
+│   ├── 01_khao_sat_nguon.ipynb ... 05_ra_soat_chat_luong.ipynb
+│   ├── preprocessing_vietnamese_news.ipynb
+│   └── README.md
+├── EDA_data_preprocessed/         # EDA.ipynb
+├── Logistic_Regression/           # Logistic Regression.ipynb, results/, figures/
+├── naivebayes/                    # naive_bayes.py, results/, figures/, artifacts/
+├── svm/                           # tune_svm.py, train_eval_svm.py, best_params.json, results/, figures/, artifacts/
+├── deeplearning/                  # tune_mlp.py, train_eval_mlp.py, best_params.json, results/, figures/, artifacts/
+├── outputs/                       # Kết quả khảo sát (step1–step2) & EDA (figures/, statistics/)
+├── archive/macos_numbers/         # File .numbers gốc từ macOS (lưu trữ tham khảo)
+├── vietnamese-stopwords-dash.txt  # Danh sách từ dừng tiếng Việt
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## 2. Dữ liệu
+
+Chia phân tầng theo tỷ lệ **70 / 15 / 15** (tổng 5.898 bài báo, 8 chuyên mục):
+
+| Tập | Số mẫu | File nhãn | Ma trận TF-IDF |
+| :--- | :---: | :--- | :--- |
+| Train | 4.129 | `split_data/train.csv` | `vectorization/X_train_tfidf.npz` |
+| Validation | 886 | `split_data/val.csv` | `vectorization/X_val_tfidf.npz` |
+| Test | 883 | `split_data/test.csv` | `vectorization/X_test_tfidf.npz` |
+
+## 3. Cài đặt & chạy
+
+```bash
+pip install -r requirements.txt
+
+# 1. Chia dữ liệu & vector hóa TF-IDF (repo đã có sẵn kết quả)
+python split_data/split_data.py
+python vectorization/tfidf.py
+
+# 2. Huấn luyện & đánh giá các mô hình
+# Logistic Regression: chạy Logistic_Regression/Logistic Regression.ipynb
+python naivebayes/naive_bayes.py
+python svm/tune_svm.py
+python svm/train_eval_svm.py
+python deeplearning/tune_mlp.py
+python deeplearning/train_eval_mlp.py
+```
+
+## 4. Kết quả đánh giá (Validation & Test)
+
+| Mô hình | Cấu hình tốt nhất | Val Accuracy | Val F1-Macro | Test Accuracy | Test F1-Macro |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| Naive Bayes | `MultinomialNB(alpha=0.01)` | 0.9086 | 0.9068 | 0.9105 | 0.9096 |
+| Logistic Regression | `LR_C10_NoWeight` (`C=10.0`, `class_weight=None`) | — | — | 0.9332 | 0.9324 |
+| SVM | `LinearSVC_C1.0_hinge_none` (`C=1.0`, `loss=hinge`) | 0.9312 | 0.9300 | 0.9343 | 0.9334 |
+| **MLP (Deep Learning)** | `MLP_2L_Batch32` (`[256, 128]`, dropout `0.5`, lr `0.0005`, bs `32`) | **0.9334** | **0.9317** | **0.9377** | **0.9369** |
+
+> *Ghi chú:* Trên tập Test, MLP đạt hiệu năng cao nhất (Accuracy `0.9377`, F1-Macro `0.9369`), nhỉnh hơn LinearSVC (`+0.34%` Accuracy, `+0.35%` F1-Macro), Logistic Regression (`+0.45%` Accuracy, `+0.45%` F1-Macro) và MultinomialNB (`+2.72%` Accuracy, `+2.73%` F1-Macro). Điểm Validation của Logistic Regression xem chi tiết tại `Logistic_Regression/results/tuning_comparison.csv`.

@@ -1,0 +1,14 @@
+﻿numpy
+pandas
+scipy
+scikit-learn
+tensorflow
+keras
+joblib
+matplotlib
+seaborn
+jupyter
+requests
+beautifulsoup4
+lxml
+underthesea
