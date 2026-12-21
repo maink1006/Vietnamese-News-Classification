@@ -1,0 +1,41 @@
+{
+  "n_test": 883,
+  "unanimous": 816,
+  "unanimous_pct": 92.41,
+  "disagreement": 67,
+  "disagreement_pct": 7.59,
+  "all_correct": 785,
+  "all_correct_pct": 88.9,
+  "all_wrong": 36,
+  "all_wrong_pct": 4.08,
+  "n_correct_distribution": {
+    "0": 36,
+    "1": 14,
+    "2": 15,
+    "3": 33,
+    "4": 785
+  },
+  "n_distinct_distribution": {
+    "1": 816,
+    "2": 63,
+    "3": 4
+  },
+  "pairwise_agreement": {
+    "naive_bayes|naive_bayes": 1.0,
+    "naive_bayes|logistic_regression": 0.94,
+    "naive_bayes|svm": 0.9332,
+    "naive_bayes|mlp": 0.9388,
+    "logistic_regression|naive_bayes": 0.94,
+    "logistic_regression|logistic_regression": 1.0,
+    "logistic_regression|svm": 0.9819,
+    "logistic_regression|mlp": 0.9785,
+    "svm|naive_bayes": 0.9332,
+    "svm|logistic_regression": 0.9819,
+    "svm|svm": 1.0,
+    "svm|mlp": 0.9751,
+    "mlp|naive_bayes": 0.9388,
+    "mlp|logistic_regression": 0.9785,
+    "mlp|svm": 0.9751,
+    "mlp|mlp": 1.0
+  }
+}

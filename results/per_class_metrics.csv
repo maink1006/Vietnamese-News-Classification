@@ -1,0 +1,33 @@
+﻿model_id,model_name,label,precision,recall,f1,support
+naive_bayes,Naive Bayes,Công nghệ,0.8173,0.8586,0.8374,99
+naive_bayes,Naive Bayes,Du lịch,0.8182,0.9643,0.8852,112
+naive_bayes,Naive Bayes,Giáo dục,0.9223,0.8716,0.8962,109
+naive_bayes,Naive Bayes,Kinh tế,0.8738,0.8108,0.8411,111
+naive_bayes,Naive Bayes,Pháp luật,0.9328,0.9911,0.961,112
+naive_bayes,Naive Bayes,Sức khỏe,0.9528,0.9018,0.9266,112
+naive_bayes,Naive Bayes,Thế giới,1.0,0.9008,0.9478,121
+naive_bayes,Naive Bayes,Thể thao,0.9813,0.9813,0.9813,107
+logistic_regression,Logistic Regression,Công nghệ,0.8241,0.899,0.8599,99
+logistic_regression,Logistic Regression,Du lịch,0.9231,0.9643,0.9432,112
+logistic_regression,Logistic Regression,Giáo dục,0.9429,0.9083,0.9252,109
+logistic_regression,Logistic Regression,Kinh tế,0.8796,0.8559,0.8676,111
+logistic_regression,Logistic Regression,Pháp luật,0.9483,0.9821,0.9649,112
+logistic_regression,Logistic Regression,Sức khỏe,0.9558,0.9643,0.96,112
+logistic_regression,Logistic Regression,Thế giới,1.0,0.8926,0.9432,121
+logistic_regression,Logistic Regression,Thể thao,0.9907,1.0,0.9953,107
+svm,SVM,Công nghệ,0.8558,0.899,0.8768,99
+svm,SVM,Du lịch,0.9397,0.9732,0.9561,112
+svm,SVM,Giáo dục,0.9528,0.9266,0.9395,109
+svm,SVM,Kinh tế,0.8796,0.8559,0.8676,111
+svm,SVM,Pháp luật,0.9316,0.9732,0.952,112
+svm,SVM,Sức khỏe,0.9561,0.9732,0.9646,112
+svm,SVM,Thế giới,0.9818,0.8926,0.9351,121
+svm,SVM,Thể thao,0.9907,1.0,0.9953,107
+mlp,MLP,Công nghệ,0.8396,0.899,0.8683,99
+mlp,MLP,Du lịch,0.9224,0.9554,0.9386,112
+mlp,MLP,Giáo dục,0.9519,0.9083,0.9296,109
+mlp,MLP,Kinh tế,0.8818,0.8739,0.8778,111
+mlp,MLP,Pháp luật,0.9737,0.9911,0.9823,112
+mlp,MLP,Sức khỏe,0.9478,0.9732,0.9604,112
+mlp,MLP,Thế giới,1.0,0.9008,0.9478,121
+mlp,MLP,Thể thao,0.9817,1.0,0.9907,107

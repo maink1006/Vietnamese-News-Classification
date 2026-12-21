@@ -1,0 +1,38 @@
+{
+  "model_file": "svm_calibrated_classifier.pkl",
+  "estimator": "CalibratedClassifierCV",
+  "method": "sigmoid",
+  "cv_folds": 5,
+  "base_estimator": "LinearSVC(dual=True, loss='hinge', max_iter=20000, random_state=42)",
+  "classes_encoded": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "label_encoder_file": "svm_label_encoder.pkl",
+  "metrics": {
+    "Model": "LinearSVC + sigmoid calibration (CV=5)",
+    "Train_Size": 4129,
+    "Val_Size": 886,
+    "Test_Size": 883,
+    "Accuracy": 0.9366,
+    "Precision_Macro": 0.936,
+    "Recall_Macro": 0.9367,
+    "F1_Macro": 0.9359,
+    "Precision_Weighted": 0.9374,
+    "Recall_Weighted": 0.9366,
+    "F1_Weighted": 0.9365,
+    "Test_Log_Loss": 0.2119,
+    "Train_Time_Sec": 0.6605,
+    "Inference_Time_Sec": 0.0034,
+    "Calibration": "sigmoid",
+    "CV_Folds": 5,
+    "Base_Estimator": "LinearSVC(C=1.0, loss=hinge)",
+    "Has_Predict_Proba": true
+  }
+}

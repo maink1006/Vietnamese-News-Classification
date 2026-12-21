@@ -1,0 +1,32 @@
+{
+  "n_articles": 5898,
+  "n_labels": 8,
+  "n_features": 10000,
+  "n_sources": 5,
+  "label_counts": {
+    "Thế giới": 810,
+    "Sức khỏe": 750,
+    "Du lịch": 746,
+    "Pháp luật": 746,
+    "Kinh tế": 740,
+    "Giáo dục": 727,
+    "Thể thao": 715,
+    "Công nghệ": 664
+  },
+  "split_counts": {
+    "train": 4129,
+    "val": 886,
+    "test": 883
+  },
+  "source_counts": {
+    "VietnamNet": 3152,
+    "VnExpress": 1169,
+    "DanTri": 780,
+    "TuoiTre": 399,
+    "ThanhNien": 398
+  },
+  "mean_tokens": 275.21,
+  "median_tokens": 254.0,
+  "min_tokens": 40,
+  "max_tokens": 2638
+}

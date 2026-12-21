@@ -1,0 +1,25 @@
+# Môi trường ảo rất nặng (khoảng 2 GB) — không commit
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Hệ điều hành / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# File tạm
+~$*

@@ -1,0 +1,35 @@
+{
+  "model_file": "logistic_regression_model.pkl",
+  "estimator": "LogisticRegression",
+  "C": 10.0,
+  "class_weight": null,
+  "max_iter": 1000,
+  "random_state": 42,
+  "n_features": 10000,
+  "classes": [
+    "Công nghệ",
+    "Du lịch",
+    "Giáo dục",
+    "Kinh tế",
+    "Pháp luật",
+    "Sức khỏe",
+    "Thế giới",
+    "Thể thao"
+  ],
+  "val_metrics": {
+    "Accuracy": 0.9278,
+    "Precision_Macro": 0.9269,
+    "Recall_Macro": 0.9262,
+    "F1_Macro": 0.926,
+    "F1_Weighted": 0.9272,
+    "Log_Loss": 0.2368
+  },
+  "test_metrics": {
+    "Accuracy": 0.9332,
+    "Precision_Macro": 0.9331,
+    "Recall_Macro": 0.9333,
+    "F1_Macro": 0.9324,
+    "F1_Weighted": 0.9333,
+    "Log_Loss": 0.2169
+  }
+}

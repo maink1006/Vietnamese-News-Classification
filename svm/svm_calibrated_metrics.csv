@@ -1,0 +1,2 @@
+﻿Model,Train_Size,Val_Size,Test_Size,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,Precision_Weighted,Recall_Weighted,F1_Weighted,Test_Log_Loss,Train_Time_Sec,Inference_Time_Sec,Calibration,CV_Folds,Base_Estimator,Has_Predict_Proba
+LinearSVC + sigmoid calibration (CV=5),4129,886,883,0.9366,0.936,0.9367,0.9359,0.9374,0.9366,0.9365,0.2119,0.6605,0.0034,sigmoid,5,"LinearSVC(C=1.0, loss=hinge)",True

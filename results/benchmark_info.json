@@ -1,0 +1,8 @@
+{
+  "n_test": 883,
+  "repeats": 5,
+  "warmup": 1,
+  "statistic": "median",
+  "scope": "predict_proba(predict) trên X_test TF-IDF (883 × 10.000); MLP gồm chuyển sparse → dense float32; không gồm tiền xử lý văn bản và TF-IDF transform.",
+  "hardware_note": "Cùng một máy, Python 3.12, .venv."
+}
