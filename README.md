@@ -1,5 +1,10 @@
 ﻿# Vietnamese-News-Classification
-**Đồ án kết thúc học phần [Mã học phần]: [Tên học phần]** *Đại học Kinh tế TP. Hồ Chí Minh - Trường Công nghệ và Thiết kế UEH*
+**Đồ án kết thúc học phần 26C1INF50907602: Xử lý ngôn ngữ tự nhiên** *Đại học Kinh tế TP. Hồ Chí Minh - Trường Công nghệ và Thiết kế UEH*
+Nhóm sinh viên:
+- Quách Quỳnh Thục Nghi
+- Nguyễn Kim Mai
+- Nguyễn Kiều Vi
+- Trịnh Kim Chi
 ---
 ## Đề tài: PHÂN LOẠI TIN TỨC TIẾNG VIỆT (VIETNAMESE NEWS CLASSIFICATION)
 
